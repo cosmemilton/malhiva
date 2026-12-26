@@ -1,66 +1,43 @@
 <!doctype html>
 <html lang="pt-BR" data-theme="light">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Monte serviços, conecte dependências e gere Docker Compose em um editor visual. Experimente o Malhiva na web.">
-<meta name="theme-color" content="#f7f7ff">
-<meta property="og:title" content="Malhiva | Desenhe sua infraestrutura">
-<meta property="og:description" content="Editor visual de Docker Compose. Arraste blocos, conecte serviços e gere YAML.">
-<link rel="canonical" href="https://malhiva.com.br/">
-<link rel="icon" href="assets/malhiva.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
-<script src="site.js" defer></script>
-<title>Malhiva | Desenhe sua infraestrutura</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Editor visual para Docker Compose, infraestrutura em blocos."><link rel="canonical" href="https://malhiva.com.br/">
+<meta name="theme-color" content="#f9f9fc"><link rel="icon" href="/assets/malhiva.svg" type="image/svg+xml">
+<title>Docker Compose visual · Malhiva</title><link rel="stylesheet" href="/style.css"><script src="/site.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#inicio">Ir para o conteúdo</a>
-<header class="top"><div class="shell top-inner">
-<a class="brand" href="#inicio"><img width="30" height="25" src="assets/malhiva.svg" alt="">Malhiva</a>
-<nav aria-label="Navegação principal">
-<a href="#inicio" aria-current="location">Início</a><a href="#recursos">Recursos</a><a href="#tutorial">Tutorial</a><a href="#dicas">Dicas</a><a href="#downloads">Downloads</a>
-</nav>
-<div class="actions"><button class="theme" type="button" id="theme" aria-label="Alternar tema"><span aria-hidden="true">☾</span></button><a class="outline github" href="https://github.com/cosmemilton/malhiva"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.9 2.8 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.7.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.4 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>GitHub</a></div>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="top"><div class="shell topbar">
+<a class="brand" href="/"><img src="/assets/malhiva.svg" alt="" width="31" height="26">Malhiva</a>
+<nav aria-label="Navegação principal"><a href="/" aria-current=page>Início</a><a href="/recursos/" >Recursos</a><a href="/tutoriais/" >Tutoriais</a><a href="/comandos/" >Comandos</a><a href="/downloads/" >Downloads</a></nav>
+<div class="nav-actions"><button id="theme" class="icon-btn" type="button" aria-label="Usar tema escuro"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13.4A9 9 0 1 1 10.6 3.1a7 7 0 0 0 10.3 10.3Z"/></svg></button><a href="https://github.com/cosmemilton/malhiva" class="github-link" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 20c-4 1-4-2-6-2m14 4v-3a3 3 0 0 0-1-2c3-.4 5-1.4 5-5 0-1.4-.5-2.5-1.4-3.4.2-1 .2-2-.3-3-1 0-2.4.6-3 1a12 12 0 0 0-7 0c-.7-.4-2-1-3-1-.6 1-.6 2-.4 3A5 5 0 0 0 4 12c0 3.6 2 4.6 5 5a3 3 0 0 0-1 2v3"/></svg><span class="github-label"> GitHub</span></a><a href="/editor/" class="button primary small" >Abrir editor</a></div>
 </div></header>
-<main class="shell" id="inicio">
-<section class="hero" aria-labelledby="title">
-<div class="hero-copy">
-<div class="pill"><svg viewBox="0 0 28 20" width="26" fill="currentColor" aria-hidden="true"><path d="M2 10h19c3 0 4-4 6-2 1 2-1 5-4 5-2 5-7 7-13 7C5 20 2 16 2 10Zm4-4h4v3H6Zm5 0h4v3h-4Zm5 0h4v3h-4Zm-5-5h4v4h-4Zm5 0h4v4h-4ZM1 6h4v3H1Z"/></svg>Editor visual de Docker Compose</div>
-<h1 id="title">Desenhe sua<br><span>infraestrutura.</span></h1>
-<p>Arraste blocos, conecte serviços e gere o YAML do seu Docker Compose em tempo real. Gratuito e de código aberto.</p>
-<div class="buttons"><a class="primary" href="/editor/"><span aria-hidden="true">◎</span> Experimentar na web</a><a class="outline" href="#downloads"><span aria-hidden="true">↓</span> Baixar</a></div>
-<div class="platforms"><span>▦ &nbsp;Windows</span><span aria-hidden="true">·</span><span>♧ &nbsp;Linux</span></div>
-</div>
-<img class="hero-art" src="assets/ilustracao.png" alt="" fetchpriority="high">
-</section>
-<section class="showcase" id="recursos" aria-label="Recursos do Malhiva">
-<div class="showbar"><div class="tabs" role="tablist" aria-label="Recursos do editor">
-<button id="tab-editor" role="tab" aria-selected="true" aria-controls="editor" data-feature="editor">◉ &nbsp;Editor visual</button>
-<button id="tab-assistente" role="tab" aria-selected="false" aria-controls="assistente" data-feature="assistente" tabindex="-1">◇ &nbsp;Assistente de contêiner</button>
-<button id="tab-linguagens" role="tab" aria-selected="false" aria-controls="linguagens" data-feature="linguagens" tabindex="-1">‹/› &nbsp;Linguagens e frameworks</button>
-</div><a class="expand" href="/editor/" aria-label="Abrir editor em tela inteira" title="Abrir editor em tela inteira">⛶</a></div>
-<div id="editor" role="tabpanel" aria-labelledby="tab-editor"><a class="preview-link" href="/editor/"><picture><img class="capture" src="assets/editor-claro.png" data-light="assets/editor-claro.png" data-dark="assets/editor-escuro.png" alt="Editor visual do Malhiva mostrando cartões de serviços e painel de configuração" width="1672" height="941"></picture></a></div>
-<div id="assistente" role="tabpanel" aria-labelledby="tab-assistente" hidden><div class="feature-content"><div class="pill">Código local</div><h2>Seu código vira uma imagem.</h2><p>Escolha a tecnologia, informe como o serviço inicia e veja o Dockerfile antes de exportar. Se já tiver um Dockerfile ou uma imagem pronta, use a sua. Personalize os campos ou edite a receita diretamente.</p><img class="feature-shot" src="assets/assistente-dockerfile.png" alt="Assistente Dockerfile com Python e Flask" loading="lazy" width="1672" height="941"><img class="feature-shot" src="assets/dockerfile-personalizado.png" alt="Dockerfile personalizado e editável" loading="lazy" width="1672" height="941"><a class="primary" href="/editor/">Abrir o editor →</a></div></div>
-<div id="linguagens" role="tabpanel" aria-labelledby="tab-linguagens" hidden><div class="feature-content"><h2>Comece pela tecnologia que você usa.</h2><p>O assistente traz modelos editáveis para APIs, páginas estáticas, workers e mais.</p><ul class="stack"><li>Python</li><li>Node.js</li><li>React / Vue / Angular</li><li>PHP</li><li>Java</li><li>.NET</li><li>Go</li><li>Ruby</li><li>Rust</li><li>Kotlin</li></ul><h3>Catálogo de imagens Docker</h3><p>Escolha runtimes, bancos, caches, filas, proxies e sistemas base; selecione a versão ou informe sua própria imagem.</p><img class="feature-shot" src="assets/catalogo-imagens.png" alt="Catálogo de imagens Docker por tecnologia" loading="lazy" width="1672" height="941"></div></div>
-</section>
-<section class="tutorial" id="tutorial">
-<div><div class="pill">▤ &nbsp;Tutorial</div><h2>Seu primeiro Compose</h2><p>Desenhe uma API com PostgreSQL e Redis.</p>
-<div class="steps">
-<details open><summary><span>1</span>Adicione os serviços</summary><p>No editor, arraste API, PostgreSQL e Redis. Configure as imagens ou a origem do código e escolha a versão de cada uma.</p></details>
-<details><summary><span>2</span>Conecte as dependências</summary><p>Ligue a API ao PostgreSQL e ao Redis. Em contêiner, use o nome do serviço como host. Se a API precisar esperar o banco, configure um healthcheck e a conexão de espera.</p></details>
-<details><summary><span>3</span>Exporte o compose.yaml</summary><p>Em <strong>Projeto → Exportar</strong>, baixe o ZIP e extraia na pasta do projeto. Complete o arquivo de ambiente, se necessário. Na pasta do Compose, use <code>docker compose config -q</code> e depois <code>docker compose up -d --build</code>.</p></details>
-</div></div>
-<div class="tutorial-video">
-  <iframe src="https://www.youtube-nocookie.com/embed/MuSbc0ii5u0" title="Malhiva: crie sua infraestrutura Docker Compose visualmente" width="640" height="360" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-  <div class="tutorial-video-links"><a href="https://youtu.be/MuSbc0ii5u0" target="_blank" rel="noopener noreferrer">Assistir no YouTube ↗</a><a href="/editor/">Praticar no editor →</a></div>
+<main id="conteudo" class="shell main">
+<section class="hero">
+<div class="hero-text"><div class="eyebrow mono">FERRAMENTA VISUAL · OPEN SOURCE</div>
+<h1>Docker Compose.<br><span>Sem intimidar.</span></h1>
+<p class="lede">Desenhe sua infraestrutura, conecte os serviços e obtenha os arquivos Docker. Do primeiro contêiner a uma aplicação completa.</p>
+<div class="hero-actions"><a href="/editor/" class="button primary" >Experimentar na web</a><a href="/tutoriais/" class="button secondary" ><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 11 7-11 7z"/></svg> Aprender na prática</a></div>
+<div class="hero-note"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg> Gratuito e de código aberto <span>·</span> Windows e Linux</div></div>
+<div class="hero-visual">
+<div class="frame-head"><span><i></i><i></i><i></i></span><span class="mono">MALHIVA / DOCKER COMPOSE</span><span class="frame-status">Editor visual</span></div>
+<img class="product-shot" src="/assets/editor-claro.png" alt="Editor Malhiva com API, PostgreSQL, worker, proxy e conexões" loading="lazy" data-light="/assets/editor-claro.png" data-dark="/assets/editor-escuro.png" fetchpriority="high">
+<div class="frame-foot"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5v10l-10 5-10-5V7zM2 7l10 5 10-5M12 12v10"/></svg> Serviços</span><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12h8m-1-5h3a5 5 0 0 1 0 10h-3m-6 0H6A5 5 0 0 1 6 7h3"/></svg> Dependências</span><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-16-2 20"/></svg> YAML</span></div>
 </div>
 </section>
-<section id="dicas" class="tips"><h2><span aria-hidden="true">✧</span> Dicas rápidas</h2><div class="tip-grid">
-<details><summary><span class="tile blue" aria-hidden="true">⇄</span><span>Porta local ou interna?<small>Ler dica →</small></span></summary><p>A porta interna é a que o serviço escuta no contêiner. A porta local publica o serviço para sua máquina. Não publique a porta do banco se só outros contêineres precisam acessá-lo.</p></details>
-<details><summary><span class="tile purple" aria-hidden="true">▰</span><span>Quando o banco está pronto?<small>Ler dica →</small></span></summary><p>Um contêiner iniciado ainda pode estar carregando. Configure um healthcheck e faça a API aguardar o resultado saudável, se ela depende do banco na partida.</p></details>
-<details><summary><span class="tile teal" aria-hidden="true">{ }</span><span>Como usar o .env?<small>Ler dica →</small></span></summary><p>Use um <code>.env</code> ao lado do Compose para preencher referências como <code>${POSTGRES_PASSWORD}</code>. Não faça commit desse arquivo com segredos. Compartilhe só um <code>.env.example</code> com valores fictícios.</p></details>
-</div></section>
-<section id="downloads" class="downloads"><div class="tile purple large" aria-hidden="true">⇩</div><div class="downloads-copy"><h2>Malhiva para desktop</h2><p>Aplicativo gratuito para Windows e Linux. Veja as versões e os checksums SHA-256 no GitHub.</p></div><div class="download-actions"><a class="outline" data-download="win" href="https://github.com/cosmemilton/malhiva/releases">Windows x64</a><a class="outline" data-download="AppImage" href="https://github.com/cosmemilton/malhiva/releases">Linux AppImage</a><a class="outline" data-download="deb" href="https://github.com/cosmemilton/malhiva/releases">Linux DEB</a><a href="https://github.com/cosmemilton/malhiva/releases">Todas as versões</a></div></section>
-</main>
-<footer id="codigo"><div class="shell foot-inner"><a class="brand" href="#inicio"><img width="25" height="21" src="assets/malhiva.svg" alt="">Malhiva</a><a href="https://github.com/cosmemilton/malhiva">Código-fonte · MIT</a><a href="/editor/">Experimentar na web →</a></div></footer>
-</body></html>
+<section class="flow-band" aria-labelledby="flow-title"><div class="flow-intro"><p class="eyebrow">DO DESENHO AO DOCKER</p><h2 id="flow-title">Um fluxo que faz sentido.</h2></div>
+<article><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><h3>Modele</h3><p>Escolha serviços, imagens ou código local e organize a arquitetura.</p></article>
+<article><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12h8m-1-5h3a5 5 0 0 1 0 10h-3m-6 0H6A5 5 0 0 1 6 7h3"/></svg><h3>Conecte</h3><p>Configure dependências, portas, volumes e variáveis.</p></article>
+<article><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 8 4 4-4 4m7 0h5"/></svg><h3>Exporte e execute</h3><p>Baixe a estrutura pronta e rode o Docker Compose.</p></article>
+</section>
+<section class="home-bottom"><a href="/tutoriais/" class="learning-callout">
+<div><p class="eyebrow">MALHIVA NA PRÁTICA</p><h2>Aprenda com<br>projetos reais.</h2><p>Cinco aulas. Cinco exemplos disponíveis no GitHub. Comece pelo HTML e avance até aplicações completas.</p><span class="plain-link">Explorar os tutoriais</span></div>
+<div class="mini-thumbs"><img src="/assets/MVkN-nmTum8.jpg" width="320" height="180" loading="lazy" alt="Aula 1: Do HTML ao Docker"><img src="/assets/k7m40ppDTGc.jpg" width="320" height="180" loading="lazy" alt="Aula 3: Python e Rust"></div></a>
+<article class="presentation-callout"><p class="eyebrow">VEJA EM AÇÃO</p><div class="presentation-cover"><iframe src="https://www.youtube-nocookie.com/embed/MuSbc0ii5u0" title="Apresentação do Malhiva" width="640" height="360" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><div class="presentation-row"><h3>Conheça o Malhiva</h3><span>49 segundos</span></div><a href="https://youtu.be/MuSbc0ii5u0" class="button ghost" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 11 7-11 7z"/></svg><span>Ver apresentação · 49 s</span></a></article>
+</section></main>
+<footer class="foot"><div class="shell foot-inner">
+<div><a class="brand" href="/"><img src="/assets/malhiva.svg" alt="" width="23" height="20">Malhiva</a><p>Software livre. Faça do seu jeito.</p></div>
+<div class="foot-nav"><a href="/recursos/" class="" >Recursos</a><a href="/tutoriais/" class="" >Tutoriais</a><a href="/comandos/" class="" >Comandos</a><a href="/downloads/" class="" >Downloads</a></div>
+<div class="foot-right"><a href="https://github.com/cosmemilton/malhiva" class="" target="_blank" rel="noopener noreferrer">Código-fonte · MIT</a><span>Docker Compose visual</span></div>
+</div></footer></body></html>
