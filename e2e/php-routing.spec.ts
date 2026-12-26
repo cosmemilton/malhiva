@@ -1,0 +1,26 @@
+import {test,expect} from '@playwright/test';
+test('check mostra aviso Apache e bloqueia proxy HTTP direto para FPM',async({page})=>{
+ await page.goto('/');
+ const image=page.getByLabel('Imagem e versão',{exact:true});
+ const port=page.getByLabel('Porta interna',{exact:true});
+ const check=page.getByRole('button',{name:'Validar',exact:true});
+ const result=page.getByRole('dialog',{name:'Validação',exact:true});
+ await image.fill('php:8.4-apache');
+ await check.click();
+ await expect(result).toContainText('Aviso: caddy aponta para api:3000');
+ await result.getByRole('button',{name:'Abrir api',exact:true}).click();
+ await expect(result).toHaveCount(0);
+ await expect(port).toHaveValue('3000');
+ await port.fill('80');
+ await check.click();
+ await expect(result).toContainText('Nenhum erro ou aviso');
+ await result.getByRole('button',{name:'Fechar',exact:true}).click();
+ await image.fill('php:8.4-fpm');
+ await port.fill('9000');
+ await check.click();
+ await expect(result).toContainText('Erro: caddy → api: PHP-FPM usa FastCGI');
+ await result.getByRole('button',{name:'Fechar',exact:true}).click();
+ await page.getByRole('button',{name:'Projeto',exact:true}).click();
+ await page.getByRole('button',{name:'Exportar',exact:true}).click();
+ await expect(page.getByRole('dialog',{name:'Arquivos gerados'})).toContainText('Corrija os erros antes de exportar');
+});

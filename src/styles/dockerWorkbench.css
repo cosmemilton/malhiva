@@ -1,0 +1,25 @@
+.docker-workbench{width:min(1040px,100%);color:var(--ink);min-height:65vh}
+.docker-workbench-grid{display:grid;grid-template-columns:minmax(145px,190px) minmax(0,1fr);gap:16px}
+.docker-workbench-grid>aside{padding:8px;border:1px solid var(--line);border-radius:10px}
+.docker-file-add,.docker-file-footer,.docker-add-field,.docker-file-name{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.docker-file-add{margin-bottom:10px}
+.docker-file-select{display:block;text-align:left;overflow:hidden;text-overflow:ellipsis;width:100%;margin-top:5px}
+.docker-file-select[aria-pressed=true]{color:var(--blue);background:var(--layer-active)}
+.docker-file-name{align-items:end;margin-bottom:10px}
+.docker-file-name label{flex:1;min-width:145px}
+.docker-fields,.docker-lines{display:grid;gap:7px}
+.docker-field{border:1px solid var(--line);border-radius:8px;padding:7px;min-width:0}
+.docker-field-row,.docker-line{display:flex;align-items:start;gap:5px}
+.docker-field-row select,.docker-line select{width:auto;max-width:40%}
+.docker-field-row button,.docker-line button{padding:5px 8px}
+.docker-field>textarea,.docker-field>input{margin-top:5px}
+.docker-field textarea,.docker-line textarea{min-height:34px;font-family:monospace}
+.docker-field input[type=checkbox]{width:auto}
+.docker-yaml-options,.docker-nested{margin-top:5px}
+.docker-yaml-options label{display:inline-block;margin:3px 5px 2px 0;max-width:45%}
+.docker-yaml-options summary,.docker-nested summary{color:var(--muted);cursor:pointer}
+.docker-nested>.docker-fields{margin:5px 0 1px 4px;padding-left:6px;border-left:2px solid var(--line)}
+.docker-add-field select{width:auto;max-width:100%}
+.docker-file-footer{margin-top:12px}
+.docker-service-summary{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.docker-service-summary article{display:grid;padding:7px;border:1px solid var(--line);border-radius:8px;background:var(--soft)}

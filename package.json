@@ -1,0 +1,54 @@
+{
+  "name": "malhiva",
+  "version": "0.1.9",
+  "description": "Editor visual local de infraestrutura para Docker Compose",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc && vite build",
+    "test": "node --test tests/model.test.mjs tests/architecture.test.mjs tests/appBuild.test.mjs",
+    "test:ui": "playwright test",
+    "preview": "vite preview --host 127.0.0.1",
+    "build:desktop": "tsc && vite build --base=/ --outDir dist-desktop",
+    "desktop": "npm run build:desktop && electron .",
+    "test:desktop": "node tests/desktop.smoke.mjs",
+    "package:win": "npm run build:desktop && electron-builder --win --x64 --publish never",
+    "package:linux": "npm run build:desktop && electron-builder --linux --x64 --publish never"
+  },
+  "keywords": [
+    "docker",
+    "docker-compose",
+    "infrastructure",
+    "visual-editor",
+    "electron"
+  ],
+  "type": "module",
+  "dependencies": {
+    "@xyflow/react": "12.12.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "yaml": "2.9.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
+  },
+  "private": true,
+  "main": "desktop/main.cjs",
+  "author": {
+    "name": "Milton Júnior"
+  },
+  "homepage": "https://malhiva.com.br/",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cosmemilton/malhiva.git"
+  },
+  "bugs": {
+    "url": "https://github.com/cosmemilton/malhiva/issues"
+  }
+}

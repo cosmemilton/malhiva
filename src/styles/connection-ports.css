@@ -1,0 +1,37 @@
+/* Outline and fill identify roles without relying on side or hue.
+   Saved endpoint IDs are preserved. */
+.diagram .tile:not(.reconnecting-ports) .react-flow__handle {
+  border-color: var(--edge-uses) !important;
+}
+.diagram .tile:not(.reconnecting-ports) .react-flow__handle.source {
+  background: var(--edge-uses) !important;
+}
+.diagram .tile:not(.reconnecting-ports):not([data-connection-state]) .react-flow__handle.target:not(.used-port),
+.diagram .tile[data-connection-state] .react-flow__handle {
+  opacity: 0;
+  pointer-events: none;
+}
+.diagram .tile[data-connection-state="origin"] .react-flow__handle.connectingfrom,
+.diagram .tile[data-connection-state="destination"] .react-flow__handle.target:not(.legacy-port) {
+  opacity: 1;
+  pointer-events: auto;
+}
+.diagram .tile[data-connection-state="destination"] .react-flow__handle.valid {
+  background: var(--edge-uses) !important;
+  box-shadow: 0 0 0 3px var(--glow);
+}
+.connection-drag-hint {
+  position: absolute;
+  top: 56px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  max-width: calc(100% - 24px);
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--floating);
+  color: var(--ink);
+  text-align: center;
+  pointer-events: none;
+}

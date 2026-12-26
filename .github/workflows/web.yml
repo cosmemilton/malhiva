@@ -1,0 +1,92 @@
+name: Malhiva Web
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build -- --base=/editor/
+      - name: Montar e verificar site e editor
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p web-artifact/editor
+          cp -a site/. web-artifact/
+          cp -a dist/. web-artifact/editor/
+          cp LICENSE web-artifact/LICENSE.txt
+          cp THIRD_PARTY.md web-artifact/THIRD_PARTY.md
+          python3 deploy/web/sync.py --check web-artifact
+      - uses: actions/upload-artifact@v4
+        with:
+          name: malhiva-web
+          path: web-artifact/
+          if-no-files-found: error
+
+  publish:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    concurrency:
+      group: malhiva-web-publish
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    needs: build
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: malhiva-web
+          path: web-artifact
+      - name: Publicar somente os arquivos estáticos
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          url="https://github.com/${GITHUB_REPOSITORY}.git"
+          latest=$(git ls-remote --exit-code "$url" refs/heads/main | cut -f1)
+          if [[ "$latest" != "$GITHUB_SHA" ]]; then
+            echo 'main avançou; artefato anterior ignorado.'
+            exit 0
+          fi
+          test -s web-artifact/index.html
+          test -s web-artifact/editor/index.html
+          test -z "$(find web-artifact ! -type f ! -type d -print -quit)"
+          test -z "$(find web-artifact -mindepth 1 -name '.*' -print -quit)"
+          publish=$(mktemp -d)
+          git -C "$publish" init -q -b web-release
+          git -C "$publish" remote add origin "$url"
+          if [[ -n $(git ls-remote "$url" refs/heads/web-release) ]]; then
+            git -C "$publish" fetch --depth 1 origin refs/heads/web-release
+            git -C "$publish" reset --mixed FETCH_HEAD
+          fi
+          cp -a web-artifact/. "$publish/"
+          git -C "$publish" add -A
+          [[ -n $(git -C "$publish" status --porcelain) ]] || exit 0
+          git -C "$publish" -c user.name='github-actions[bot]' \
+            -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m "Deploy web de $GITHUB_SHA"
+          latest=$(git ls-remote --exit-code "$url" refs/heads/main | cut -f1)
+          if [[ "$latest" != "$GITHUB_SHA" ]]; then exit 0; fi
+          header=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          echo "::add-mask::$header"
+          git -C "$publish" -c "http.extraHeader=AUTHORIZATION: basic $header" push origin HEAD:refs/heads/web-release

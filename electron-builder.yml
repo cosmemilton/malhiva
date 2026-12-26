@@ -1,0 +1,40 @@
+appId: br.com.malhiva.editor
+productName: Malhiva
+artifactName: Malhiva-${version}-${os}-${arch}.${ext}
+directories:
+  output: release
+files:
+  - dist-desktop/**/*
+  - desktop/main.cjs
+  - desktop/preload.cjs
+  - desktop/project-files.cjs
+  - desktop/icon.png
+  - package.json
+  - LICENSE
+  - THIRD_PARTY.md
+  - "!node_modules/**/*"
+electronLanguages:
+  - en-US
+  - pt-BR
+asar: true
+npmRebuild: false
+win:
+  target: nsis
+  icon: desktop/icon.png
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  installerLanguages:
+    - pt_BR
+    - en_US
+linux:
+  target:
+    - AppImage
+    - deb
+  category: Development
+  icon: desktop/icon.png
+  maintainer: "Milton Júnior <cosmemilton@users.noreply.github.com>"
+  vendor: Malhiva
+deb:
+  packageCategory: devel

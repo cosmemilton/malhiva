@@ -1,0 +1,11 @@
+[Unit]
+Description=Check for published Malhiva web assets
+
+[Timer]
+OnBootSec=45s
+OnUnitActiveSec=60s
+AccuracySec=10s
+Unit=malhiva-web-sync.service
+
+[Install]
+WantedBy=timers.target

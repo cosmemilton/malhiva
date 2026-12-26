@@ -1,0 +1,24 @@
+.compose-export-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:12px 0}
+.compose-export-actions small,.compose-export-guide small{color:var(--muted)}
+.compose-export-guide{padding:12px 14px;background:var(--field,var(--soft));border:1px solid var(--line);border-radius:10px}
+.compose-export-guide h3{margin:0;font-size:15px}
+.compose-export-guide ol,.compose-export-guide ul{margin:6px 0;padding-left:21px}
+.compose-export-guide p,.compose-export-guide div{margin:7px 0}
+.compose-export-guide code{overflow-wrap:anywhere}
+.compose-export-guide .compose-export-commands{display:grid;gap:6px;margin:8px 0 12px}
+.compose-export-commands>div{margin:0;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--soft,var(--field))}
+.compose-export-commands dt{color:var(--muted);font-size:12px}
+.compose-export-commands dd{margin:3px 0 0;font-weight:650;user-select:all}
+.compose-export-tabs{margin:0 0 10px}
+.sheet.compose-export-sheet{height:min(92dvh,calc(100dvh - 44px));max-height:none;display:flex;flex-direction:column}
+.compose-export-sheet> :not(.compose-export-panel){flex-shrink:0}
+.compose-export-panel{flex:1;min-height:96px}
+.compose-export-panel:not([hidden]):not(.compose-export-guide-panel){display:flex;flex-direction:column;align-items:stretch}
+.compose-export-panel select,.compose-export-panel>button,.compose-export-file-picker{flex-shrink:0}
+.compose-export-panel>button{align-self:flex-start}
+.compose-export-sheet .compose-export-panel pre{max-height:none;flex:1;min-height:0}
+.compose-export-guide-panel{overflow:auto}
+.compose-export-file-picker{display:grid;gap:4px;color:var(--muted)}
+.compose-export-file-picker select{width:100%;min-width:0}
+.compose-export-panel>button{max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:left}
+.compose-export-error{color:var(--danger,#a62638)}

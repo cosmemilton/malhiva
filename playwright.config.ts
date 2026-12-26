@@ -1,0 +1,2 @@
+import { defineConfig } from '@playwright/test';
+export default defineConfig({ testDir:'./e2e',use:{channel:'msedge',baseURL:'http://127.0.0.1:46378',headless:true},webServer:{command:'npm run dev -- --port 46378 --strictPort',url:'http://127.0.0.1:46378',reuseExistingServer:false} });

@@ -1,0 +1,91 @@
+name: Malhiva Desktop
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            target: win
+          # Electron sem instalar o pacote mantém o sandbox em Ubuntu 22.04 no runner.
+          - os: ubuntu-22.04
+            target: linux
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build:desktop
+      - name: Preparar runtime Electron
+        run: node -p "require('electron')"
+      - name: Desktop smoke test (Windows)
+        if: matrix.target == 'win'
+        run: npm run test:desktop
+        env:
+          DEBUG: pw:browser
+          ELECTRON_ENABLE_LOGGING: '1'
+      - name: Desktop smoke test (Linux)
+        if: matrix.target == 'linux'
+        run: xvfb-run -a npm run test:desktop
+      - name: Empacotar
+        run: npx --no-install electron-builder --${{ matrix.target }} --x64 --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: malhiva-${{ matrix.target }}-x64
+          path: |
+            release/*.exe
+            release/*.AppImage
+            release/*.deb
+          if-no-files-found: error
+
+  release:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && !contains(github.ref_name, '-')
+    runs-on: ubuntu-24.04
+    needs: build
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Conferir tag e versão
+        shell: bash
+        run: |
+          [[ "$GITHUB_REF_NAME" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+          test "$GITHUB_REF_NAME" = "v$(node -p 'require("./package.json").version')"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: malhiva-*-x64
+          merge-multiple: true
+          path: installers
+      - name: Publicar release estável
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: installers
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          files=("Malhiva-$version-win-x64.exe" "Malhiva-$version-linux-amd64.deb" "Malhiva-$version-linux-x86_64.AppImage")
+          for file in "${files[@]}"; do test -s "$file"; done
+          sha256sum -- "${files[@]}" > SHA256SUMS.txt
+          sha256sum --check SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes --title "Malhiva ${GITHUB_REF_NAME#v}" "${files[@]}" SHA256SUMS.txt

@@ -1,0 +1,24 @@
+[Unit]
+Description=Validate and publish Malhiva static web release
+After=network-online.target nginx.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=malhiva-deploy
+Group=malhiva-deploy
+ExecStart=/usr/bin/python3 -IB /usr/local/libexec/malhiva-web-sync.py
+UMask=0022
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+CapabilityBoundingSet=
+ReadWritePaths=/var/www/malhiva/ci
+TimeoutStartSec=5min
