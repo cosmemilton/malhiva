@@ -43,7 +43,7 @@ jobs:
           if-no-files-found: error
 
   publish:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.repository == 'cosmemilton/malhiva' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     concurrency:
       group: malhiva-web-publish
       cancel-in-progress: false
@@ -51,12 +51,33 @@ jobs:
     needs: build
     permissions:
       contents: write
+      packages: write
     steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
           name: malhiva-web
           path: web-artifact
-      - name: Publicar somente os arquivos estáticos
+      - name: Construir e testar imagem web
+        shell: bash
+        run: bash deploy/k3s/build-test.sh "ghcr.io/${GITHUB_REPOSITORY}-web:${GITHUB_SHA}"
+      - name: Publicar imagem e registrar digest
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          image="ghcr.io/${GITHUB_REPOSITORY}-web:${GITHUB_SHA}"
+          printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push "$image"
+          ref=$(docker image inspect "$image" --format '{{index .RepoDigests 0}}')
+          digest="${ref##*@}"
+          [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
+          mkdir -p web-artifact/k3s
+          printf '{"image":{"repository":"ghcr.io/%s-web","digest":"%s"}}\n' "$GITHUB_REPOSITORY" "$digest" >web-artifact/k3s/production-values.json
+      - name: Publicar arquivos estáticos e referência de imagem
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
