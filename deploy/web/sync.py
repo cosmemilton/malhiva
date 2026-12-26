@@ -21,6 +21,13 @@ SITE='malhiva.com.br'
 SUFFIXES={'.html','.css','.js','.svg','.png','.ico','.webp','.jpg','.jpeg','.gif','.woff','.woff2','.ttf','.txt','.md','.json','.wasm'}
 MAX_FILE=16*1024*1024
 MAX_TOTAL=64*1024*1024
+LANDING_HEADINGS={
+    '/':'Docker Compose.Sem intimidar.',
+    '/recursos/':'Infraestrutura que você pode ver.',
+    '/tutoriais/':'Aprenda construindo.',
+    '/comandos/':'Docker no dia a dia.',
+    '/downloads/':'Use como preferir.',
+}
 
 def require(ok,msg):
     if not ok:
@@ -35,11 +42,24 @@ class Links(HTMLParser):
     def __init__(self):
         super().__init__()
         self.refs=[]
+        self.headings=[]
+        self.in_h1=False
     def handle_starttag(self,tag,attrs):
+        if tag=='h1':
+            self.in_h1=True
+            self.headings.append('')
         rel=set((dict(attrs).get('rel') or '').lower().split())
         for name,val in attrs:
-            if val and (name=='src' or (tag=='link' and name=='href' and rel & {'stylesheet','icon','preload','modulepreload','manifest','apple-touch-icon'})):
+            if val and (name in {'src','data-light','data-dark'} or (tag=='link' and name=='href' and rel & {'stylesheet','icon','preload','modulepreload','manifest','apple-touch-icon'})):
                 self.refs.append(val)
+
+    def handle_endtag(self,tag):
+        if tag=='h1':
+            self.in_h1=False
+
+    def handle_data(self,data):
+        if self.in_h1:
+            self.headings[-1]+=data
 
 def validate(root):
     root=Path(root)
@@ -58,11 +78,13 @@ def validate(root):
         total+=size
         require(size<=MAX_FILE and total<=MAX_TOTAL and len(seen)<=2000,'Static files exceed limits')
     confirmed=set()
-    for page in ('/','/editor/'):
+    for page in (*LANDING_HEADINGS,'/editor/'):
         entry=root/(page.strip('/')+'/index.html').lstrip('/')
         require(entry.is_file() and entry.stat().st_size>0,f'No HTML for {page}')
         links=Links()
         links.feed(entry.read_text(encoding='utf-8'))
+        if page in LANDING_HEADINGS:
+            require(links.headings==[LANDING_HEADINGS[page]],f'Unexpected heading for {page}')
         scripts=[]
         for ref in links.refs:
             dest=urlsplit(urljoin(f'https://{SITE}{page}',ref))
@@ -72,6 +94,7 @@ def validate(root):
             safe_static(name)
             file=root/name
             require(file.is_file() and file.stat().st_size>0,f'Missing asset: {name}')
+            confirmed.add('/'+name)
             if file.suffix=='.js':
                 scripts.append(name)
         require(scripts,f'No JavaScript entry found: {page}')
@@ -92,7 +115,8 @@ def check_http(root):
         try:
             for path in paths:
                 with urlopen(f'http://127.0.0.1:{server.server_port}{path}',timeout=5) as r:
-                    require(r.status==200 and bool(r.read(MAX_FILE+1)),f'HTTP check failed for {path}')
+                    local=root/(path.lstrip('/')+('index.html' if path.endswith('/') else ''))
+                    require(r.status==200 and r.read(MAX_FILE+1)==local.read_bytes(),f'HTTP check failed for {path}')
         finally:
             server.shutdown()
             thread.join()

@@ -361,6 +361,16 @@ test('bancos e filas só ficam prontos quando aceitam conexões, também em proj
  }
 });
 
+test('bancos e Redis com volume têm até 30 segundos para encerrar antes de o Docker forçar a parada; os outros cartões não mudam', () => {
+ const waits=(kinds,update)=>{
+  const {services}=parse(generate({title:'Parada',services:kinds.map(kind=>({...service(kind,kind,0,0),...update})),links:[]})['compose.yaml']);
+  return kinds.map(kind=>services[kind].stop_grace_period);
+ };
+ assert.deepEqual(waits(['postgres','mysql','mongo','firebird']),Array(4).fill('30s'));
+ assert.deepEqual(waits(['redis','rabbitmq'],{volume:true}),['30s',undefined]);
+ assert.deepEqual(waits(['api','worker','frontend','redis','memcached','rabbitmq']),Array(6).fill(undefined));
+});
+
 test('RabbitMQ tem nome fixo, para a fila continuar no volume quando o contêiner é recriado', () => {
  const fila={...service('rabbitmq','fila_de_compras',0,0),volume:true};
  const c=parse(generate({title:'Fila',services:[fila,service('redis','redis',0,0)],links:[]})['compose.yaml']);

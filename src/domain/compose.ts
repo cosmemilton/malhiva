@@ -17,6 +17,7 @@ import {
   normalizeRuntimePath,
   replicaCount,
   healthCheck,
+  presets,
 } from './model.ts';
 import { rabbitPanelPort } from './rabbitPanel.ts';
 
@@ -196,6 +197,9 @@ export function generate(p: Project): Record<string, string> {
         // count, and the service is ready as soon as one check passes.
         start_period: '30s',
       };
+    // Allow stateful services more time for graceful shutdown before Docker forces a stop.
+    // This is a maximum wait; services exit immediately when they finish.
+    if (presets[s.kind].database || (s.kind === 'redis' && s.volume)) entry.stop_grace_period = '30s';
     if (s.volume && volumePath[s.kind]) {
       const path = runtimeVolumePath(s)!;
       const v = s.name + '-dados';

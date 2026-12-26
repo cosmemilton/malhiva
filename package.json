@@ -1,6 +1,6 @@
 {
   "name": "malhiva",
-  "version": "0.1.9",
+  "version": "0.1.10",
   "description": "Editor visual local de infraestrutura para Docker Compose",
   "scripts": {
     "dev": "vite --host 127.0.0.1",

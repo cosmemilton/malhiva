@@ -11,13 +11,15 @@ Editor visual gratuito e de código aberto para criar ambientes Docker Compose. 
 ## O que você pode fazer
 
 - Montar APIs, frontends, workers, tarefas pontuais e agendadas, bancos, caches, filas, proxies e contêineres genéricos.
-- Configurar portas, imagens, comandos, réplicas, healthchecks, redes, variáveis, referências a segredos, volumes, arquivos, scripts de inicialização do PostgreSQL e painel web do RabbitMQ.
+- Configurar portas, imagens, comandos, réplicas, healthchecks, redes, variáveis, referências a segredos, volumes, arquivos, scripts de inicialização do PostgreSQL e painel web do RabbitMQ. Os bancos e o Redis com volume persistente já saem com até 30 segundos para encerrar, antes de o Docker forçar a parada.
 - Modelar conexões de uso, roteamento e ordem de inicialização; escolher o lado dos conectores e ajustar o traçado sem alterar a configuração gerada. O caminho automático evita cartões e separa as conexões quando há espaço disponível. Quem se liga a um PostgreSQL, MySQL ou Firebird já recebe a senha do banco, e quem se liga a uma tarefa pontual já espera que ela conclua.
 - Preparar código local com um assistente de Dockerfile, reutilizar builds, usar um Dockerfile existente, escolher uma imagem pronta ou personalizar a receita.
 - Validar o projeto, consultar a prévia dos arquivos, salvar `.malhiva` para retomar depois e exportar um ZIP com a estrutura gerada.
 - Usar o mesmo editor na web ou no aplicativo Electron para Windows e Linux, nos temas claro e escuro.
 
 **RabbitMQ existente:** novos cartões definem um hostname estável para preservar a identidade do nó ao recriar o contêiner. Projetos antigos não recebem um novo hostname automaticamente. Se já houver filas persistidas, confira o hostname real do contêiner em execução e preencha o campo Nome do nó RabbitMQ com esse mesmo valor antes de recriar; não exclua o volume.
+
+**Redis existente:** ao trocar o `compose.yaml`, o Docker recria o contêiner e ainda para o antigo com o limite anterior. Se esse Redis já guarda dados no volume, rode `docker compose stop -t 30` antes da troca.
 
 ## Catálogo de imagens e versões
 
