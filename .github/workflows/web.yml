@@ -36,6 +36,7 @@ jobs:
           cp LICENSE web-artifact/LICENSE.txt
           cp THIRD_PARTY.md web-artifact/THIRD_PARTY.md
           python3 deploy/web/sync.py --check web-artifact
+          python3 deploy/web/check_seo.py web-artifact
       - uses: actions/upload-artifact@v4
         with:
           name: malhiva-web

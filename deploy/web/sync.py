@@ -18,7 +18,7 @@ import threading
 REMOTE='https://github.com/cosmemilton/malhiva.git'
 HOME=Path('/var/www/malhiva/ci')
 SITE='malhiva.com.br'
-SUFFIXES={'.html','.css','.js','.svg','.png','.ico','.webp','.jpg','.jpeg','.gif','.woff','.woff2','.ttf','.txt','.md','.json','.wasm'}
+SUFFIXES={'.html','.css','.js','.svg','.png','.ico','.webp','.jpg','.jpeg','.gif','.woff','.woff2','.ttf','.txt','.md','.json','.wasm','.xml'}
 MAX_FILE=16*1024*1024
 MAX_TOTAL=64*1024*1024
 LANDING_HEADINGS={
@@ -77,7 +77,7 @@ def validate(root):
         size=entry.stat().st_size
         total+=size
         require(size<=MAX_FILE and total<=MAX_TOTAL and len(seen)<=2000,'Static files exceed limits')
-    confirmed=set()
+    confirmed={path for path in ("/robots.txt", "/sitemap.xml") if (root/path.lstrip("/")).is_file()}
     for page in (*LANDING_HEADINGS,'/editor/'):
         entry=root/(page.strip('/')+'/index.html').lstrip('/')
         require(entry.is_file() and entry.stat().st_size>0,f'No HTML for {page}')

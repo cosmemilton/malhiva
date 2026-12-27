@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://malhiva.com.br/sitemap.xml
